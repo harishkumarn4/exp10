@@ -16,11 +16,14 @@ pipeline {
         }
 
         stage('2. Application Build & Test') {
-            steps {
-                echo "Verifying Python syntax..."
-                bat '"%PYTHON%" -m py_compile app.py'
-            }
-        }
+    steps {
+        echo "Verifying Python syntax..."
+        bat '"%PYTHON%" -m py_compile app.py'
+
+        echo "Checking Docker installation..."
+        bat 'docker --version'
+    }
+}
 
         stage('3. Build & Tag Docker Image') {
             steps {
