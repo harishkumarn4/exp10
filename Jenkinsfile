@@ -3,6 +3,7 @@ agent any
 environment {
 REGISTRY = "localhost:5000"
 IMAGE_NAME = "student-demo-app"
+  PYTHON = "C:\\Users\\HARISH KUMAR\AppData\\Local\\Programs\\Python\\Python311\\python.exe"
 }
 stages {
 stage('1. Checkout Code') {
