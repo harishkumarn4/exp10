@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -15,7 +16,8 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat 'C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe'
+                bat 'python --version'
+                bat 'python -m py_compile app.py'
             }
         }
 
@@ -28,14 +30,23 @@ pipeline {
         stage('4. Push Image to Registry') {
             steps {
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-               
+            }
+        }
+
+        stage('5. Verify Registry') {
+            steps {
+                bat 'curl http://localhost:5000/v2/_catalog'
             }
         }
     }
 
     post {
         success {
-            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
+            echo "Pipeline succeeded!"
+            echo "Image: ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+        }
+        failure {
+            echo "Pipeline failed. Check Jenkins console output."
         }
     }
 }
