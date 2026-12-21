@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        REGISTRY = "localhost:5001"
+        REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
     }
 
@@ -15,7 +15,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat 'python --version'
+                bat 'C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe'
             }
         }
 
@@ -28,23 +28,14 @@ pipeline {
         stage('4. Push Image to Registry') {
             steps {
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-            }
-        }
-
-        stage('5. Run Application') {
-            steps {
-                bat """
-                docker stop abh-app-container || exit /b 0
-                docker rm abh-app-container || exit /b 0
-                docker run -d --name abh-app-container -p 5000:5000 -e APP_VERSION=${BUILD_NUMBER} ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}
-                """
+               
             }
         }
     }
 
     post {
         success {
-            echo "Pipeline succeeded! Flask application is running on port 5000."
+            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
         }
     }
 }
